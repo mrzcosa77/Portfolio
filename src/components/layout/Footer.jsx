@@ -1,0 +1,4 @@
+import { useEffect, useState } from 'react'
+import { ArrowDown } from 'lucide-react'
+
+export default function Footer() { const [showTop, setShowTop] = useState(false); useEffect(() => { const onScroll = () => setShowTop(window.scrollY > 500); window.addEventListener('scroll', onScroll, { passive: true }); return () => window.removeEventListener('scroll', onScroll) }, []); return <footer className="site-footer"><div className="section-wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">m<span>.</span></span><span className="brand-name">marcus<span>.dev</span></span></a><span>Designed & built with curiosity <span className="red">♥</span></span><span>© {new Date().getFullYear()} Marcus</span>{showTop && <a className="to-top" href="#home" aria-label="Back to top"><ArrowDown className="up-arrow" size={17} /></a>}</div></footer> }

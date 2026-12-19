@@ -1,0 +1,4 @@
+import SectionHeading from '../common/SectionHeading.jsx'
+import { skillGroups } from '../../data/skills.js'
+
+export default function Skills() { return <section id="skills" className="section-wrap content-section"><SectionHeading eyebrow="03 / TOOLKIT" title="Tools I&apos;m getting good with" description="A growing toolkit. Skill levels come from hands-on experience, not just a checklist." /><div className="skills-grid">{skillGroups.map(({ icon: Icon, name, skills }, index) => <article className="skill-card" key={name}><div className="skill-card-top"><span className="skill-icon"><Icon size={17} /></span><span className="skill-index">0{index + 1}</span></div><h3>{name}</h3><div className="skill-tags">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></article>)}</div></section> }
